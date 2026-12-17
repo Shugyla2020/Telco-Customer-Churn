@@ -1,0 +1,11 @@
+-- Имя таблицы в Power BI: Telco
+Клиенты = DISTINCTCOUNT(Telco[customerID])
+Ушли = SUM(Telco[ChurnFlag])
+Остались = [Клиенты] - [Ушли]
+Churn Rate = DIVIDE([Ушли], [Клиенты])
+Средняя ежемесячная оплата = AVERAGE(Telco[MonthlyCharges])
+Оплата ушедших = CALCULATE(SUM(Telco[MonthlyCharges]), Telco[ChurnFlag] = 1)
+Средний стаж = AVERAGE(Telco[tenure])
+Доля сегмента = DIVIDE([Клиенты], CALCULATE([Клиенты], ALLSELECTED(Telco[Contract])))
+-- Меру Churn Rate и Доля сегмента форматировать как Percentage (1 decimal)
+-- Остальные денежные показатели: decimal 2; единицы исходного набора (валюта CSV не указана).
